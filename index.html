@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución del Pensamiento Computacional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #06080d;
+            --bg-surface: #0c1018;
+            --bg-card: #111827;
+            --text-primary: #e8ecf4;
+            --text-secondary: #8b95a8;
+            --text-muted: #4a5568;
+            --accent-40s: #4ade80;
+            --accent-80s: #38bdf8;
+            --accent-90s: #a78bfa;
+            --accent-00s: #fb923c;
+            --accent-10s: #f472b6;
+            --accent-ai: #fbbf24;
+            --accent-ai-glow: #f59e0b;
+            --border-subtle: rgba(255,255,255,0.06);
+            --grain-opacity: 0.03;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Grain overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+            opacity: var(--grain-opacity);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(6,8,13,0.7);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: transform 0.4s ease;
+        }
+
+        .nav-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, var(--accent-ai), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.4rem 0.75rem;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.07);
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 40%, rgba(251,191,36,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(74,222,128,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(167,139,250,0.04) 0%, transparent 60%);
+            animation: heroPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroPulse {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-ai);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.3s;
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.5s;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-ai) 0%, #fde68a 50%, var(--accent-ai-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.7s;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            background: var(--accent-ai);
+            color: #000;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards 0.9s;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(251,191,36,0.3);
+        }
+
+        .hero-cta svg { transition: transform 0.3s ease; }
+        .hero-cta:hover svg { transform: translateY(3px); }
+
+        .hero-scroll-line {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--accent-ai));
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* ==================== SECTIONS COMMON ==================== */
+        .era-section {
+            position: relative;
+            padding: 6rem 2rem 8rem;
+            overflow: hidden;
+        }
+
+        .era-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .era-header {
+            margin-bottom: 4rem;
+        }
+
+        .era-decade {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(5rem, 12vw, 9rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            opacity: 0.07;
+            position: absolute;
+            top: 3rem;
+            right: 2rem;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .era-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            display: inline-block;
+            margin-bottom: 1.25rem;
+        }
+
+        .era-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .era-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        /* Story text */
+        .era-story {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .era-story strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Concept cards */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .concept-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: 16px 16px 0 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.12);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+
+        .concept-card:hover::before { opacity: 1; }
+
+        .concept-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .concept-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .concept-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .concept-analogy {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Era-specific colors */
+        .era-40s .era-tag { background: rgba(74,222,128,0.12); color: var(--accent-40s); }
+        .era-40s .concept-card::before { background: var(--accent-40s); }
+        .era-40s .concept-name { color: var(--accent-40s); }
+        .era-40s .era-decade { color: var(--accent-40s); }
+
+        .era-80s .era-tag { background: rgba(56,189,248,0.12); color: var(--accent-80s); }
+        .era-80s .concept-card::before { background: var(--accent-80s); }
+        .era-80s .concept-name { color: var(--accent-80s); }
+        .era-80s .era-decade { color: var(--accent-80s); }
+
+        .era-90s .era-tag { background: rgba(167,139,250,0.12); color: var(--accent-90s); }
+        .era-90s .concept-card::before { background: var(--accent-90s); }
+        .era-90s .concept-name { color: var(--accent-90s); }
+        .era-90s .era-decade { color: var(--accent-90s); }
+
+        .era-00s .era-tag { background: rgba(251,146,60,0.12); color: var(--accent-00s); }
+        .era-00s .concept-card::before { background: var(--accent-00s); }
+        .era-00s .concept-name { color: var(--accent-00s); }
+        .era-00s .era-decade { color: var(--accent-00s); }
+
+        .era-10s .era-tag { background: rgba(244,114,182,0.12); color: var(--accent-10s); }
+        .era-10s .concept-card::before { background: var(--accent-10s); }
+        .era-10s .concept-name { color: var(--accent-10s); }
+        .era-10s .era-decade { color: var(--accent-10s); }
+
+        .era-ai .era-tag { background: rgba(251,191,36,0.15); color: var(--accent-ai); }
+        .era-ai .concept-card::before { background: linear-gradient(90deg, var(--accent-ai), var(--accent-ai-glow)); }
+        .era-ai .concept-name { color: var(--accent-ai); }
+        .era-ai .era-decade { color: var(--accent-ai); }
+
+        /* ==================== ERA DIVIDERS ==================== */
+        .era-divider {
+            height: 120px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .era-divider::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--border-subtle), transparent);
+        }
+
+        .era-divider .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== AI REVOLUTION SPECIAL ==================== */
+        .ai-revolution-banner {
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-revolution-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 50% at 50% 50%, rgba(251,191,36,0.08) 0%, transparent 70%);
+        }
+
+        .ai-banner-line {
+            width: 60px;
+            height: 2px;
+            background: var(--accent-ai);
+            margin: 0 auto 2rem;
+        }
+
+        .ai-banner-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.25rem;
+        }
+
+        .ai-banner-title .glow {
+            color: var(--accent-ai);
+            text-shadow: 0 0 40px rgba(251,191,36,0.3);
+        }
+
+        .ai-banner-sub {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* ==================== IMPACT COMPARISON ==================== */
+        .impact-section {
+            padding: 4rem 2rem 6rem;
+        }
+
+        .impact-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .impact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .impact-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .impact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            border-color: rgba(251,191,36,0.2);
+            background: rgba(17,24,39,0.8);
+        }
+
+        .impact-badge {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .impact-badge.easier { background: rgba(74,222,128,0.12); }
+        .impact-badge.important { background: rgba(251,191,36,0.12); }
+        .impact-badge.fundamental { background: rgba(56,189,248,0.12); }
+
+        .impact-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .impact-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ==================== QUOTE / CTA ==================== */
+        .final-section {
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .final-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 50% at 50% 80%, rgba(251,191,36,0.05) 0%, transparent 70%);
+        }
+
+        .final-quote {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            font-weight: 600;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+
+        .final-quote .em {
+            color: var(--accent-ai);
+        }
+
+        .final-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: var(--accent-ai);
+            text-decoration: none;
+        }
+
+        /* ==================== SCROLL ANIMATIONS ==================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== TIMELINE SPINE ==================== */
+        .timeline-progress {
+            position: fixed;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            z-index: 100;
+            display: none;
+        }
+
+        .timeline-fill {
+            width: 100%;
+            background: var(--accent-ai);
+            border-radius: 3px;
+            transition: height 0.1s linear;
+            position: absolute;
+            bottom: 0;
+        }
+
+        /* ==================== INTERACTIVE TABS ==================== */
+        .ai-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .ai-tab {
+            padding: 0.5rem 1.1rem;
+            border-radius: 100px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ai-tab:hover { border-color: rgba(251,191,36,0.3); color: var(--text-primary); }
+        .ai-tab.active { background: var(--accent-ai); color: #000; border-color: var(--accent-ai); font-weight: 700; }
+
+        .ai-tab-content { display: none; }
+        .ai-tab-content.active { display: grid; }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            nav { padding: 0.75rem 1rem; }
+            .nav-links { gap: 0.15rem; }
+            .nav-links a { font-size: 0.65rem; padding: 0.3rem 0.5rem; }
+            .era-section { padding: 4rem 1.25rem 5rem; }
+            .era-decade { font-size: clamp(3rem, 15vw, 6rem); top: 2rem; right: 1rem; }
+            .concepts-grid { grid-template-columns: 1fr; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .timeline-progress { display: none !important; }
+        }
+
+        @media (min-width: 1024px) {
+            .timeline-progress { display: block; }
+        }
+
+        /* ==================== BEFORE/AFTER COMPARISON ==================== */
+        .comparison-section {
+            padding: 4rem 2rem 2rem;
+        }
+
+        .comparison-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .comparison-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .comparison-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .comparison-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .comparison-table {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-bottom: 3rem;
+        }
+
+        .comparison-table-header {
+            display: grid;
+            grid-template-columns: minmax(120px, 200px) 1fr 40px 1fr;
+            gap: 0;
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px 16px 0 0;
+            border: 1px solid var(--border-subtle);
+            border-bottom: none;
+        }
+
+        .comparison-table-header span {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .comparison-table-header .col-before { color: var(--text-muted); }
+        .comparison-table-header .col-after { color: var(--accent-ai); }
+        .comparison-table-header .col-arrow { text-align: center; color: var(--text-muted); }
+
+        .comp-row {
+            display: grid;
+            grid-template-columns: minmax(120px, 200px) 1fr 40px 1fr;
+            gap: 0;
+            border: 1px solid var(--border-subtle);
+            border-top: none;
+            transition: all 0.3s ease;
+        }
+
+        .comp-row:last-child {
+            border-radius: 0 0 16px 16px;
+        }
+
+        .comp-row:hover {
+            background: rgba(251,191,36,0.03);
+        }
+
+        .comp-row > div {
+            padding: 1.15rem 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .comp-concept {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .comp-concept .comp-icon {
+            margin-right: 0.6rem;
+            font-size: 1.1rem;
+        }
+
+        .comp-before {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .comp-arrow {
+            justify-content: center;
+            color: var(--accent-ai);
+            font-size: 1.1rem;
+            border-right: 1px solid var(--border-subtle);
+            opacity: 0.5;
+        }
+
+        .comp-after {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .comp-after .ai-badge {
+            display: inline-block;
+            background: rgba(251,191,36,0.12);
+            color: var(--accent-ai);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+            letter-spacing: 0.03em;
+        }
+
+        /* Paradigm shift cards */
+        .paradigm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .paradigm-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .paradigm-card:hover {
+            border-color: rgba(251,191,36,0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .paradigm-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-ai), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .paradigm-card:hover::after { opacity: 1; }
+
+        .paradigm-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-ai);
+            margin-bottom: 0.75rem;
+        }
+
+        .paradigm-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .paradigm-before, .paradigm-after {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .paradigm-before {
+            background: rgba(255,255,255,0.03);
+            color: var(--text-muted);
+            border-left: 2px solid rgba(255,255,255,0.08);
+        }
+
+        .paradigm-before::before {
+            content: 'ANTES';
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .paradigm-after {
+            background: rgba(251,191,36,0.05);
+            color: var(--text-primary);
+            border-left: 2px solid var(--accent-ai);
+        }
+
+        .paradigm-after::before {
+            content: 'HOY CON IA';
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--accent-ai);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Mobile responsive for comparison table */
+        @media (max-width: 768px) {
+            .comparison-table-header {
+                display: none;
+            }
+            .comp-row {
+                grid-template-columns: 1fr;
+                border-radius: 12px !important;
+                margin-bottom: 0.75rem;
+                border: 1px solid var(--border-subtle) !important;
+            }
+            .comp-row > div {
+                border-right: none !important;
+                padding: 0.85rem 1.25rem;
+            }
+            .comp-concept {
+                background: rgba(255,255,255,0.03);
+                border-bottom: 1px solid var(--border-subtle);
+                border-radius: 12px 12px 0 0;
+            }
+            .comp-arrow { display: none; }
+            .comp-before::before {
+                content: 'Antes: ';
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.65rem;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                color: var(--text-muted);
+            }
+            .comp-after::before {
+                content: 'Hoy con IA: ';
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.65rem;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                color: var(--accent-ai);
+            }
+            .paradigm-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== COUNTER ANIMATION ==================== */
+        .stat-row {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-ai);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-logo">PC → IA</div>
+    <ul class="nav-links">
+        <li><a href="#era-40s">1940s</a></li>
+        <li><a href="#era-80s">1980s</a></li>
+        <li><a href="#era-90s">1990s</a></li>
+        <li><a href="#era-00s">2000s</a></li>
+        <li><a href="#era-10s">2010s</a></li>
+        <li><a href="#era-ai">IA</a></li>
+        <li><a href="#impacto">Impacto</a></li>
+        <li><a href="#antes-ahora">Antes vs Ahora</a></li>
+    </ul>
+</nav>
+
+<!-- Timeline progress -->
+<div class="timeline-progress">
+    <div class="timeline-fill" id="timelineFill"></div>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <span class="hero-label">De las tarjetas perforadas a la inteligencia artificial</span>
+    <h1>La Evolución del<br><span class="highlight">Pensamiento Computacional</span></h1>
+    <p class="hero-sub">Un viaje a través de 80 años de tecnología: cómo cada era construyó las bases para la siguiente, hasta llegar a la revolución que lo cambió todo.</p>
+    <a href="#era-40s" class="hero-cta">
+        Comenzar el viaje
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </a>
+    <div class="hero-scroll-line"></div>
+</section>
+
+<!-- ==================== ERA: 1940s-1970s ==================== -->
+<div class="era-divider"><div class="dot"></div></div>
+
+<section class="era-section era-40s" id="era-40s">
+    <span class="era-decade">1940</span>
+    <div class="era-container">
+        <div class="era-header reveal">
+            <span class="era-tag">1940s – 1970s</span>
+            <h2 class="era-title">El Génesis<br>Cuando las computadoras ocupaban habitaciones enteras</h2>
+            <p class="era-subtitle">Todo comenzó con máquinas enormes que solo entendían números. No había pantallas, ni mouse, ni interfaces bonitas. Los primeros programadores escribían instrucciones en tarjetas perforadas — literalmente hacían agujeros en cartón para darle órdenes a la máquina.</p>
+        </div>
+
+        <p class="era-story reveal">
+            En esta época nacieron los conceptos más fundamentales de la computación: la diferencia entre lo físico (<strong>hardware</strong>) y las instrucciones (<strong>software</strong>), los primeros <strong>lenguajes de programación</strong> como FORTRAN (1957), y la pregunta que aún nos hacemos: <strong>¿dónde guardo mis datos?</strong> Curiosamente, la idea de "inteligencia artificial" también nació aquí — en 1956, un grupo de científicos acuñó el término. Pero la tecnología no estaba lista. Faltaban décadas.
+        </p>
+
+        <div class="concepts-grid">
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">🔩</span>
+                <div class="concept-name">Hardware</div>
+                <div class="concept-desc">Las partes físicas de una computadora: la pantalla, el teclado, el procesador, la memoria, el disco duro.</div>
+                <div class="concept-analogy">💡 "El cuerpo de la máquina"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">📜</span>
+                <div class="concept-name">Software</div>
+                <div class="concept-desc">Los programas e instrucciones que hacen funcionar el hardware. Sin software, una computadora es un ladrillo caro.</div>
+                <div class="concept-analogy">💡 "El alma de la máquina"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">💾</span>
+                <div class="concept-name">Almacenamiento</div>
+                <div class="concept-desc">Dónde se guardan los datos. Primero cintas magnéticas, luego discos. La pregunta eterna: "¿dónde guardo esto?"</div>
+                <div class="concept-analogy">💡 "La bodega digital"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">⌨️</span>
+                <div class="concept-name">Programación</div>
+                <div class="concept-desc">Escribir instrucciones en un lenguaje que la computadora entiende. FORTRAN fue el primer lenguaje popular (1957).</div>
+                <div class="concept-analogy">💡 "Aprender a hablar el idioma de la máquina"</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ERA: 1980s ==================== -->
+<div class="era-divider"><div class="dot"></div></div>
+
+<section class="era-section era-80s" id="era-80s">
+    <span class="era-decade">1980</span>
+    <div class="era-container">
+        <div class="era-header reveal">
+            <span class="era-tag">1980s</span>
+            <h2 class="era-title">La Computadora Personal<br>La tecnología llega a tu escritorio</h2>
+            <p class="era-subtitle">La computadora dejó de ser un lujo de laboratorios y llegó a oficinas y hogares. Apple, IBM y Microsoft fueron los protagonistas de una revolución que cambió el mundo.</p>
+        </div>
+
+        <p class="era-story reveal">
+            MS-DOS te pedía escribir comandos en una <strong>línea de comandos</strong>: pantalla negra, texto verde, nada de ventanas. Luego Apple (Macintosh, 1984) y Microsoft (Windows, 1985) introdujeron la <strong>Interfaz Gráfica</strong>: por primera vez podías hacer clic en íconos con un mouse. La tecnología dejó de ser solo para expertos. La <strong>suite ofimática</strong> (primero Lotus 1-2-3, luego Microsoft Office) se convirtió en herramienta esencial de trabajo. Mientras tanto, la IA estaba en su "invierno" — las computadoras de los 80s no tenían suficiente potencia para hacerla funcionar.
+        </p>
+
+        <div class="concepts-grid">
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">🖥️</span>
+                <div class="concept-name">Sistema Operativo</div>
+                <div class="concept-desc">El software principal que administra todo: MS-DOS, luego Windows y macOS. El "gerente general" de tu computadora.</div>
+                <div class="concept-analogy">💡 "El gerente que organiza todo en la oficina"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">🎨</span>
+                <div class="concept-name">Interfaz de Usuario (UI)</div>
+                <div class="concept-desc">Lo que ves y tocas en pantalla: botones, menús, íconos. Antes de la GUI, todo era texto en pantalla negra.</div>
+                <div class="concept-analogy">💡 "De hablar por teléfono a poder ver la cara de la otra persona"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">🧠</span>
+                <div class="concept-name">Experiencia de Usuario (UX)</div>
+                <div class="concept-desc">¿Es fácil de usar? ¿Es intuitivo? ¿Te frustra? El diseño del "viaje" del usuario al interactuar con la tecnología.</div>
+                <div class="concept-analogy">💡 "La diferencia entre un restaurante donde te sientes bienvenido y uno donde te pierdes buscando la mesa"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">📊</span>
+                <div class="concept-name">Suite Ofimática</div>
+                <div class="concept-desc">Procesador de texto, hojas de cálculo, presentaciones. Office se convirtió en sinónimo de "trabajo en computadora".</div>
+                <div class="concept-analogy">💡 "La caja de herramientas de toda oficina"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">📁</span>
+                <div class="concept-name">Archivos y Formatos</div>
+                <div class="concept-desc">Los documentos digitales y sus tipos: .doc, .xls, .bmp. Cada formato tiene un propósito diferente.</div>
+                <div class="concept-analogy">💡 "Como los diferentes tipos de papel: carta, cuadriculado, fotográfico..."</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">▶️</span>
+                <div class="concept-name">Terminal / Línea de Comandos</div>
+                <div class="concept-desc">Pantalla donde escribes comandos de texto para controlar tu computadora. Sin gráficos, solo texto.</div>
+                <div class="concept-analogy">💡 "Pedirle las cosas a la computadora por escrito en vez de señalar con el dedo"</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ERA: 1990s ==================== -->
+<div class="era-divider"><div class="dot"></div></div>
+
+<section class="era-section era-90s" id="era-90s">
+    <span class="era-decade">1990</span>
+    <div class="era-container">
+        <div class="era-header reveal">
+            <span class="era-tag">1990s</span>
+            <h2 class="era-title">Internet Lo Cambia Todo<br>El mundo se conecta</h2>
+            <p class="era-subtitle">Tim Berners-Lee inventó la World Wide Web en 1991. En pocos años, "estar online" dejó de ser una rareza para convertirse en una necesidad. Nació una nueva realidad.</p>
+        </div>
+
+        <p class="era-story reveal">
+            <strong>Internet</strong> es la red (los cables y protocolos que conectan computadoras), la <strong>Web</strong> es lo que circula por ella (páginas, videos, sitios). Los <strong>navegadores</strong> (Netscape, luego Internet Explorer) fueron la puerta de entrada. Los <strong>buscadores</strong> aparecieron para lidiar con la explosión de contenido: primero Yahoo!, luego <strong>Google</strong> (1998), que cambió las reglas para siempre. El <strong>desarrollo web</strong> nació como profesión, con HTML para crear páginas y los primeros <strong>scripts</strong> en JavaScript para hacerlas interactivas. Los <strong>plugins</strong> como Flash Player eran imprescindibles para ver animaciones. Y mientras tanto, Google usaba algoritmos inteligentes por detrás… pero nadie lo llamaba "IA" todavía.
+        </p>
+
+        <div class="concepts-grid">
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">🌐</span>
+                <div class="concept-name">Internet</div>
+                <div class="concept-desc">La red global que conecta millones de computadoras. Son cables físicos (incluso bajo el océano) que transportan datos.</div>
+                <div class="concept-analogy">💡 "La carretera Panamericana digital"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">🕸️</span>
+                <div class="concept-name">La Web (WWW)</div>
+                <div class="concept-desc">El sistema de páginas y sitios accesibles por navegadores. No es lo mismo que internet — la web viaja POR internet.</div>
+                <div class="concept-analogy">💡 "Los vehículos que circulan por la carretera"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">🧭</span>
+                <div class="concept-name">Navegador Web</div>
+                <div class="concept-desc">El programa para acceder a sitios web: Netscape, Explorer, y eventualmente Chrome, Firefox, Safari.</div>
+                <div class="concept-analogy">💡 "Tu auto para recorrer la web"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">🔍</span>
+                <div class="concept-name">Buscador</div>
+                <div class="concept-desc">Herramienta para encontrar cosas en internet. Google (1998) revolucionó la forma de buscar información.</div>
+                <div class="concept-analogy">💡 "La guía telefónica de internet"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">🔗</span>
+                <div class="concept-name">URL / Dominio</div>
+                <div class="concept-desc">La dirección de un sitio web (www.google.com). El dominio es el "nombre" del sitio en internet.</div>
+                <div class="concept-analogy">💡 "La dirección de una casa en el mundo digital"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">📧</span>
+                <div class="concept-name">Email</div>
+                <div class="concept-desc">Correo electrónico. Hotmail (1996) fue el primero gratuito desde la web. Sigue siendo el estándar para comunicación formal.</div>
+                <div class="concept-analogy">💡 "La carta digital que llega en segundos"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">⚡</span>
+                <div class="concept-name">Scripts</div>
+                <div class="concept-desc">Programas pequeños que automatizan tareas o hacen páginas web interactivas. JavaScript nació para esto.</div>
+                <div class="concept-analogy">💡 "Una receta que la computadora sigue paso a paso"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">🧩</span>
+                <div class="concept-name">Plugins</div>
+                <div class="concept-desc">Complementos que agregan funciones a un programa. Flash Player era imprescindible para ver la web completa.</div>
+                <div class="concept-analogy">💡 "Un accesorio que le da superpoderes a tu herramienta"</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ERA: 2000s ==================== -->
+<div class="era-divider"><div class="dot"></div></div>
+
+<section class="era-section era-00s" id="era-00s">
+    <span class="era-decade">2000</span>
+    <div class="era-container">
+        <div class="era-header reveal">
+            <span class="era-tag">2000s</span>
+            <h2 class="era-title">La Web Social y los Smartphones<br>El mundo en tu bolsillo</h2>
+            <p class="era-subtitle">Dos revoluciones paralelas: la web se hizo social (Facebook, YouTube, Twitter) y el smartphone puso internet en el bolsillo de miles de millones de personas.</p>
+        </div>
+
+        <p class="era-story reveal">
+            El iPhone (2007) y Android (2008) crearon un universo nuevo: el <strong>desarrollo móvil</strong> y las <strong>apps</strong>. La App Store y Google Play crearon una economía entera. El modelo <strong>SaaS</strong> despegó: en vez de comprar software en CD, empezaste a pagar suscripciones mensuales. Las <strong>APIs</strong> se volvieron fundamentales — Facebook, Twitter y Google Maps abrieron puentes para que cualquier programador usara sus datos. La <strong>nube</strong> dejó de ser un concepto abstracto: Amazon Web Services (AWS, 2006) nació para que no necesitaras tus propios servidores. El <strong>streaming</strong> reemplazó las descargas: Spotify (2008) para música, Netflix para video. Siri (2011) fue la primera IA que la gente normal usó… pero se sentía como un truco, no como una revolución.
+        </p>
+
+        <div class="concepts-grid">
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">📱</span>
+                <div class="concept-name">Apps Móviles</div>
+                <div class="concept-desc">Programas diseñados para celulares. La App Store (2008) creó una economía de miles de millones de dólares.</div>
+                <div class="concept-analogy">💡 "Herramientas de bolsillo que siempre llevas contigo"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">☁️</span>
+                <div class="concept-name">La Nube (Cloud)</div>
+                <div class="concept-desc">Usar computadoras remotas en vez de tu propia máquina. AWS, Google Cloud y Azure guardan y procesan los datos del mundo.</div>
+                <div class="concept-analogy">💡 "Alquilar una bodega gigante en vez de construir la tuya"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">🔌</span>
+                <div class="concept-name">API</div>
+                <div class="concept-desc">Un "puente" que permite que dos programas se comuniquen. Tu app del clima consulta el servicio meteorológico via API.</div>
+                <div class="concept-analogy">💡 "El mesero del restaurante: tú pides, él va a la cocina y te trae lo que necesitas"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">💳</span>
+                <div class="concept-name">SaaS</div>
+                <div class="concept-desc">Software como servicio: pagas mensual y lo usas desde la nube. Netflix, Spotify, Office 365 — todo es SaaS hoy.</div>
+                <div class="concept-analogy">💡 "Alquilar en vez de comprar"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">📐</span>
+                <div class="concept-name">Responsive Design</div>
+                <div class="concept-desc">Que un sitio web se adapte a cualquier pantalla: celular, tablet, computadora. Nació por la explosión de smartphones.</div>
+                <div class="concept-analogy">💡 "Ropa que se ajusta a cualquier talla"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">🎬</span>
+                <div class="concept-name">Streaming</div>
+                <div class="concept-desc">Consumir contenido en tiempo real sin descargarlo. Reemplazó a la piratería y las descargas ilegales.</div>
+                <div class="concept-analogy">💡 "Abrir la llave del agua en vez de cargar baldes"</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ERA: 2010s ==================== -->
+<div class="era-divider"><div class="dot"></div></div>
+
+<section class="era-section era-10s" id="era-10s">
+    <span class="era-decade">2010</span>
+    <div class="era-container">
+        <div class="era-header reveal">
+            <span class="era-tag">2010s</span>
+            <h2 class="era-title">La Era de los Datos<br>Automatización, código y la semilla de la IA</h2>
+            <p class="era-subtitle">"Los datos son el nuevo petróleo" se convirtió en el mantra de Silicon Valley. Todo se mide, se analiza, se optimiza. Y en silencio, la IA se prepara para explotar.</p>
+        </div>
+
+        <p class="era-story reveal">
+            Las <strong>bases de datos</strong> se volvieron gigantescas. Aprender <strong>SQL</strong> era una habilidad muy valorada. La <strong>automatización</strong> explotó con herramientas como Zapier. <strong>Git</strong> y <strong>GitHub</strong> se volvieron el estándar para manejar código. El movimiento <strong>Open Source</strong> floreció. Las preocupaciones sobre <strong>ciberseguridad</strong> y <strong>privacidad</strong> llevaron a leyes como el GDPR. El movimiento <strong>No-code/Low-code</strong> empezó a crecer. Y por debajo de todo esto, ocurrieron avances silenciosos pero monumentales: Deep Learning, las <strong>GPUs</strong> de NVIDIA, el Transformer de Google (2017), GPT-2 de OpenAI (2019). El escenario estaba listo.
+        </p>
+
+        <div class="concepts-grid">
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">🗄️</span>
+                <div class="concept-name">Base de Datos</div>
+                <div class="concept-desc">Sistema para almacenar y consultar grandes cantidades de información organizada (clientes, productos, transacciones).</div>
+                <div class="concept-analogy">💡 "Un archivero con millones de cajones perfectamente etiquetados"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">⚙️</span>
+                <div class="concept-name">Automatización</div>
+                <div class="concept-desc">Hacer que tareas repetitivas se ejecuten solas. Zapier, Make e IFTTT conectaban apps sin programar.</div>
+                <div class="concept-analogy">💡 "Poner las cosas en piloto automático"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">🔀</span>
+                <div class="concept-name">Git / GitHub</div>
+                <div class="concept-desc">Sistema para rastrear cambios en código y colaborar entre equipos. El "Google Docs" de los programadores.</div>
+                <div class="concept-analogy">💡 "Un historial con CTRL+Z infinito para tu código"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">🌱</span>
+                <div class="concept-name">Open Source</div>
+                <div class="concept-desc">Software cuyo código es público: cualquiera puede verlo, usarlo y mejorarlo. Linux, Python, Firefox — pilares de internet.</div>
+                <div class="concept-analogy">💡 "Recetas de cocina que cualquiera puede copiar y mejorar"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">🔒</span>
+                <div class="concept-name">Ciberseguridad</div>
+                <div class="concept-desc">Proteger sistemas y datos de ataques. Con tanta información en la nube, los hackeos se hicieron frecuentes y costosos.</div>
+                <div class="concept-analogy">💡 "Las cerraduras, alarmas y guardias del mundo digital"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">🧱</span>
+                <div class="concept-name">No-code / Low-code</div>
+                <div class="concept-desc">Crear software sin escribir código. Notion, Airtable, Bubble abrieron la puerta a que cualquiera construyera herramientas.</div>
+                <div class="concept-analogy">💡 "Construir con Lego en vez de moldear cada ladrillo"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">🎮</span>
+                <div class="concept-name">GPU</div>
+                <div class="concept-desc">Procesador diseñado para cálculos masivos en paralelo. Originalmente para videojuegos, se convirtió en el motor de la IA.</div>
+                <div class="concept-analogy">💡 "Un trabajador que puede hacer 1000 tareas simples al mismo tiempo"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">🧬</span>
+                <div class="concept-name">Frameworks</div>
+                <div class="concept-desc">Código pre-hecho para no empezar de cero. React, Django, TensorFlow — la base del desarrollo moderno.</div>
+                <div class="concept-analogy">💡 "Ladrillos prefabricados para construir más rápido"</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== AI REVOLUTION BANNER ==================== -->
+<div class="era-divider"><div class="dot" style="background: var(--accent-ai); box-shadow: 0 0 15px rgba(251,191,36,0.5);"></div></div>
+
+<section class="ai-revolution-banner">
+    <div class="ai-banner-line"></div>
+    <h2 class="ai-banner-title reveal">
+        30 de noviembre, 2022<br>
+        <span class="glow">Todo cambió.</span>
+    </h2>
+    <p class="ai-banner-sub reveal">
+        OpenAI lanzó ChatGPT. En 5 días: 1 millón de usuarios. En 2 meses: 100 millones. Ningún producto en la historia creció tan rápido.
+    </p>
+    <div class="stat-row reveal">
+        <div class="stat-item">
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">días para 1M usuarios</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">millones en 2 meses</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" data-target="0">∞</div>
+            <div class="stat-label">conceptos nuevos por aprender</div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ERA: AI 2022-2025 ==================== -->
+<section class="era-section era-ai" id="era-ai">
+    <span class="era-decade">IA</span>
+    <div class="era-container">
+        <div class="era-header reveal">
+            <span class="era-tag">2022 – 2025</span>
+            <h2 class="era-title">La Revolución IA<br>Un nuevo vocabulario, una nueva forma de pensar</h2>
+            <p class="era-subtitle">De pronto, el mundo tuvo que aprender palabras que no existían hace 3 años: prompts, tokens, alucinaciones, modelos, agentes. El pensamiento computacional se reescribió.</p>
+        </div>
+
+        <p class="era-story reveal">
+            La IA no solo agregó conceptos nuevos — <strong>transformó los anteriores</strong>. Los buscadores compiten con chatbots. Las interfaces gráficas compiten con <strong>interfaces conversacionales</strong>. Los programadores usan IA para escribir código. Las hojas de cálculo se analizan con lenguaje natural. La automatización pasó de requerir programación a requerir una buena pregunta. Y saber hacer esa pregunta — el <strong>prompt</strong> — se convirtió en la nueva habilidad fundamental.
+        </p>
+
+        <!-- Interactive tabs -->
+        <div class="ai-tabs reveal">
+            <button class="ai-tab active" data-tab="conceptos">Conceptos Nuevos</button>
+            <button class="ai-tab" data-tab="herramientas">Herramientas IA</button>
+            <button class="ai-tab" data-tab="peligros">Riesgos y Ética</button>
+        </div>
+
+        <div class="ai-tab-content concepts-grid active" id="tab-conceptos">
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">🤖</span>
+                <div class="concept-name">LLM (Large Language Model)</div>
+                <div class="concept-desc">Modelos entrenados con billones de palabras que entienden y generan lenguaje humano. GPT, Claude, Gemini, LLaMA.</div>
+                <div class="concept-analogy">💡 "Un niño que leyó un millón de libros y puede imitar cualquier estilo"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">✍️</span>
+                <div class="concept-name">Prompt</div>
+                <div class="concept-desc">La instrucción que le das a la IA. La calidad de tu pregunta determina la calidad de la respuesta. Es la nueva habilidad esencial.</div>
+                <div class="concept-analogy">💡 "El arte de saber pedir — como un buen brief a un diseñador"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">🎯</span>
+                <div class="concept-name">Prompt Engineering</div>
+                <div class="concept-desc">La técnica de escribir prompts efectivos: dar contexto, formato, ejemplos, rol. Una disciplina que no existía hace 3 años.</div>
+                <div class="concept-analogy">💡 "Saber comunicarte bien con la IA es como saber usar Google en 2005"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">🪙</span>
+                <div class="concept-name">Tokens</div>
+                <div class="concept-desc">Las unidades en que la IA divide el texto. Una palabra ≈ 1-2 tokens. Determina costos y límites de uso.</div>
+                <div class="concept-analogy">💡 "La moneda del mundo IA — cada pregunta y respuesta cuesta tokens"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-1">
+                <span class="concept-icon">👻</span>
+                <div class="concept-name">Alucinación</div>
+                <div class="concept-desc">Cuando la IA inventa información falsa con total confianza. Entender esto es CRÍTICO para usar IA responsablemente.</div>
+                <div class="concept-analogy">💡 "Un asistente brillante que a veces miente sin querer"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-2">
+                <span class="concept-icon">📏</span>
+                <div class="concept-name">Ventana de Contexto</div>
+                <div class="concept-desc">La cantidad de información que la IA puede "recordar" en una conversación. Tiene límite — como una mesa donde no caben infinitos papeles.</div>
+                <div class="concept-analogy">💡 "La memoria de corto plazo de la IA"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-3">
+                <span class="concept-icon">🎨</span>
+                <div class="concept-name">IA Generativa</div>
+                <div class="concept-desc">IA que crea contenido nuevo: texto (ChatGPT), imágenes (Midjourney), música (Suno), video (Runway), código.</div>
+                <div class="concept-analogy">💡 "Ya no solo analiza — ahora la máquina crea"</div>
+            </div>
+            <div class="concept-card reveal reveal-delay-4">
+                <span class="concept-icon">🕵️</span>
+                <div class="concept-name">Agentes IA</div>
+                <div class="concept-desc">IA que no solo responde — ejecuta acciones: navega la web, usa herramientas, completa tareas multi-paso. La frontera actual (2024-2025).</div>
+                <div class="concept-analogy">💡 "Un asistente que no solo te aconseja, sino que también actúa"</div>
+            </div>
+        </div>
+
+        <div class="ai-tab-content concepts-grid" id="tab-herramientas">
+            <div class="concept-card reveal">
+                <span class="concept-icon">💬</span>
+                <div class="concept-name">Interfaz Conversacional</div>
+                <div class="concept-desc">Interactuar con tecnología escribiendo o hablando en lenguaje natural. Antes de 2022, casi nadie usaba software así.</div>
+                <div class="concept-analogy">💡 "En vez de hacer clic en menús, le hablas a la máquina"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">🔗</span>
+                <div class="concept-name">APIs de IA</div>
+                <div class="concept-desc">Las APIs de OpenAI, Anthropic y Google permiten que cualquier programa se conecte a modelos inteligentes.</div>
+                <div class="concept-analogy">💡 "El enchufe que le da inteligencia a cualquier programa"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">📚</span>
+                <div class="concept-name">RAG</div>
+                <div class="concept-desc">Retrieval-Augmented Generation: la IA busca en tus documentos antes de responder, para dar respuestas precisas con tu información.</div>
+                <div class="concept-analogy">💡 "La IA consulta tu biblioteca antes de responder, en vez de confiar solo en su memoria"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">🔧</span>
+                <div class="concept-name">Fine-tuning</div>
+                <div class="concept-desc">Entrenar un modelo de IA con datos específicos para especializarlo: en derecho peruano, normativa sísmica, tu empresa.</div>
+                <div class="concept-analogy">💡 "Tomar un profesional generalista y convertirlo en especialista"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">🔌</span>
+                <div class="concept-name">MCP (Model Context Protocol)</div>
+                <div class="concept-desc">Protocolo creado por Anthropic para que la IA se conecte con cualquier herramienta externa de forma estándar.</div>
+                <div class="concept-analogy">💡 "El USB-C de la IA: un conector universal para todo"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">🧩</span>
+                <div class="concept-name">No-code + IA</div>
+                <div class="concept-desc">La combinación más poderosa: herramientas como n8n, Zapier, Make potenciadas por IA. Cualquier persona puede crear automatizaciones sofisticadas.</div>
+                <div class="concept-analogy">💡 "Superpoderes para personas sin formación técnica"</div>
+            </div>
+        </div>
+
+        <div class="ai-tab-content concepts-grid" id="tab-peligros">
+            <div class="concept-card reveal">
+                <span class="concept-icon">⚠️</span>
+                <div class="concept-name">Alucinaciones</div>
+                <div class="concept-desc">La IA inventa datos con convicción. Puede crear papers falsos, citas inventadas, estadísticas ficticias. SIEMPRE verificar.</div>
+                <div class="concept-analogy">💡 "Regla de oro: confía pero verifica"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">🎭</span>
+                <div class="concept-name">Deepfakes</div>
+                <div class="concept-desc">Contenido falso (video, audio, imagen) generado por IA que parece completamente real. Antes era de laboratorio, hoy cualquiera puede crearlo.</div>
+                <div class="concept-analogy">💡 "Ver ya no es creer"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">⚖️</span>
+                <div class="concept-name">Sesgo (Bias)</div>
+                <div class="concept-desc">La IA puede discriminar si fue entrenada con datos que contenían prejuicios. Un problema ético central de nuestra era.</div>
+                <div class="concept-analogy">💡 "La IA refleja los sesgos de los datos que comió"</div>
+            </div>
+            <div class="concept-card reveal">
+                <span class="concept-icon">🔐</span>
+                <div class="concept-name">Privacidad de Datos</div>
+                <div class="concept-desc">¿Con qué datos se entrenó la IA? ¿Mis conversaciones se usan para entrenar modelos? Preguntas nuevas para una era nueva.</div>
+                <div class="concept-analogy">💡 "¿Quién tiene acceso a lo que le dices a tu IA?"</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== IMPACT SECTION ==================== -->
+<div class="era-divider"><div class="dot"></div></div>
+
+<section class="impact-section" id="impacto">
+    <div class="impact-container">
+        <div class="impact-header reveal">
+            <span class="era-tag" style="background: rgba(251,191,36,0.12); color: var(--accent-ai);">El impacto</span>
+            <h2>¿Cómo la IA reescribió las reglas?</h2>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; color:var(--accent-40s); margin-bottom:1rem;" class="reveal">🟢 Lo que se volvió más fácil</h3>
+        <div class="impact-grid reveal" style="margin-bottom: 2.5rem;">
+            <div class="impact-card">
+                <div class="impact-badge easier">📊</div>
+                <div>
+                    <div class="impact-title">Consultar datos</div>
+                    <div class="impact-text">Ya no necesitas aprender SQL. Le describes lo que quieres a la IA en español y ella genera la consulta.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge easier">⚡</div>
+                <div>
+                    <div class="impact-title">Crear scripts</div>
+                    <div class="impact-text">Automatizar tareas ya no requiere saber programar. Describes lo que necesitas y la IA genera el script completo.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge easier">🌐</div>
+                <div>
+                    <div class="impact-title">Desarrollo web</div>
+                    <div class="impact-text">Herramientas como v0, Bolt y Lovable generan sitios web completos a partir de una descripción en lenguaje natural.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge easier">📈</div>
+                <div>
+                    <div class="impact-title">Análisis de datos</div>
+                    <div class="impact-text">Sube un Excel a la IA y pide un análisis en español. Antes necesitabas un analista; hoy lo haces en segundos.</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; color:var(--accent-ai); margin-bottom:1rem;" class="reveal">🟡 Lo que se volvió más importante</h3>
+        <div class="impact-grid reveal" style="margin-bottom: 2.5rem;">
+            <div class="impact-card">
+                <div class="impact-badge important">✍️</div>
+                <div>
+                    <div class="impact-title">Saber hacer buenas preguntas</div>
+                    <div class="impact-text">El prompt engineering es la nueva alfabetización digital. Tu pregunta determina tu resultado.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge important">🔍</div>
+                <div>
+                    <div class="impact-title">Verificar información</div>
+                    <div class="impact-text">Con las alucinaciones de la IA, el pensamiento crítico pasó de "importante" a "imprescindible".</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge important">🧠</div>
+                <div>
+                    <div class="impact-title">Entender qué es posible</div>
+                    <div class="impact-text">Saber qué puede hacer la IA (y qué no) es más valioso que saber implementarlo manualmente.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge important">🔐</div>
+                <div>
+                    <div class="impact-title">Proteger tu privacidad</div>
+                    <div class="impact-text">La IA genera nuevas preguntas: ¿mis datos se usan para entrenar? ¿Quién tiene acceso a mis conversaciones?</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.15rem; color:var(--accent-80s); margin-bottom:1rem;" class="reveal">🔵 Lo que sigue siendo fundamental</h3>
+        <div class="impact-grid reveal">
+            <div class="impact-card">
+                <div class="impact-badge fundamental">💻</div>
+                <div>
+                    <div class="impact-title">Hardware vs Software</div>
+                    <div class="impact-text">La distinción básica sigue siendo esencial para entender cualquier tecnología, incluida la IA.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge fundamental">📁</div>
+                <div>
+                    <div class="impact-title">Manejar archivos</div>
+                    <div class="impact-text">Saber organizar, nombrar y distinguir formatos de archivos sigue siendo una habilidad básica necesaria.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge fundamental">🛡️</div>
+                <div>
+                    <div class="impact-title">Navegar internet de forma segura</div>
+                    <div class="impact-text">Con la IA, las estafas son más sofisticadas. La ciberseguridad básica es más relevante que nunca.</div>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-badge fundamental">🧩</div>
+                <div>
+                    <div class="impact-title">Pensamiento lógico</div>
+                    <div class="impact-text">El pensamiento computacional — descomponer problemas, encontrar patrones, pensar en pasos — ninguna IA lo reemplaza.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== BEFORE vs AFTER COMPARISON ==================== -->
+<section class="comparison-section" id="antes-ahora">
+    <div class="comparison-container">
+
+        <div class="comparison-header reveal">
+            <span class="era-tag" style="background: rgba(251,191,36,0.12); color: var(--accent-ai);">Antes vs. Ahora</span>
+            <h2>El pensamiento computacional, concepto por concepto</h2>
+            <p>Cada concepto que aprendimos en las eras anteriores fue reescrito por la IA. Aquí está la comparación directa.</p>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-table reveal">
+            <div class="comparison-table-header">
+                <span>Concepto</span>
+                <span class="col-before">Antes de la IA</span>
+                <span class="col-arrow"></span>
+                <span class="col-after">Hoy con IA (2025)</span>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">🔍</span> Buscar información</div>
+                <div class="comp-before">Escribir palabras clave en Google, abrir 10 pestañas, leer, comparar y sintetizar tú mismo.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Le preguntas a la IA en lenguaje natural y te entrega una respuesta sintetizada con fuentes. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">💻</span> Programar</div>
+                <div class="comp-before">Aprender un lenguaje, memorizar sintaxis, buscar errores en Stack Overflow durante horas.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Describes lo que necesitas en español y la IA genera el código. Aún debes entender la lógica, pero no memorizar sintaxis. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">📊</span> Analizar datos</div>
+                <div class="comp-before">Aprender Excel avanzado, tablas dinámicas, fórmulas complejas. O aprender Python + pandas.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Subes el archivo y pides el análisis: "¿cuál fue el mejor mes y por qué?" La IA hace el resto. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">🗄️</span> Consultar bases de datos</div>
+                <div class="comp-before">Aprender SQL: SELECT, JOIN, WHERE, GROUP BY. Semanas de estudio para consultas básicas.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">"Dame todos los clientes de Lima que compraron más de S/500 en enero." La IA genera el SQL. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">🌐</span> Crear un sitio web</div>
+                <div class="comp-before">Aprender HTML, CSS, JavaScript. Semanas o meses de trabajo. Contratar un desarrollador: miles de soles.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Describir en texto: "Página para mi negocio de pasteles con catálogo y botón de WhatsApp." Listo en minutos. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">⚙️</span> Automatizar tareas</div>
+                <div class="comp-before">Configurar Zapier paso a paso, entender triggers y acciones, mapear campos manualmente.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">"Cuando llegue un email con factura, extrae el monto y agrégalo a mi Excel." La IA configura el flujo. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">📝</span> Redactar documentos</div>
+                <div class="comp-before">Pensar la estructura, redactar borrador, revisar gramática, ajustar tono. 30-60 min por documento.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Dar contexto, audiencia y tono a la IA. Recibir un borrador en 10 segundos. Refinar con feedback. <span class="ai-badge">POTENCIADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">🎨</span> Diseño gráfico</div>
+                <div class="comp-before">Dominar Photoshop o Illustrator. Años de práctica. O pagar a un diseñador.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Describir la imagen que quieres. La IA generativa la crea en segundos. Canva + IA para ediciones rápidas. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">🔌</span> Conectar sistemas (APIs)</div>
+                <div class="comp-before">Leer documentación técnica, escribir código de integración, manejar autenticación y errores.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">MCP y agentes IA se conectan a herramientas automáticamente. El usuario solo describe qué necesita. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">🧭</span> Navegar software</div>
+                <div class="comp-before">Aprender menús, submenús, atajos de teclado. Cada programa tiene su propia lógica que memorizar.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Interfaz conversacional: le dices al programa lo que quieres. Copilot en Office, IA en Adobe, asistentes en todas partes. <span class="ai-badge">POTENCIADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">🌍</span> Traducir idiomas</div>
+                <div class="comp-before">Google Translate con resultados mediocres. Errores gramaticales constantes. Útil solo como referencia.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">La IA traduce con contexto, tono y matices culturales. Resultados casi profesionales en tiempo real. <span class="ai-badge">TRANSFORMADO</span></div>
+            </div>
+            <div class="comp-row">
+                <div class="comp-concept"><span class="comp-icon">📚</span> Aprender algo nuevo</div>
+                <div class="comp-before">Buscar cursos, ver videos de 2 horas, leer artículos. Proceso lineal y lento.</div>
+                <div class="comp-arrow">→</div>
+                <div class="comp-after">Preguntarle a la IA: "Explícame ingeniería sísmica como si tuviera 10 años." Tutor personalizado e infinito. <span class="ai-badge">POTENCIADO</span></div>
+            </div>
+        </div>
+
+        <!-- Paradigm Shift Cards -->
+        <div class="comparison-header reveal" style="margin-top: 3rem;">
+            <span class="era-tag" style="background: rgba(251,191,36,0.12); color: var(--accent-ai);">Cambios de paradigma</span>
+            <h2>Las reglas que se reescribieron por completo</h2>
+            <p>No son mejoras incrementales — son cambios fundamentales en cómo pensamos la relación entre humanos y tecnología.</p>
+        </div>
+
+        <div class="paradigm-grid">
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #1</div>
+                <div class="paradigm-title">De "aprender herramientas" a "aprender a comunicarte"</div>
+                <div class="paradigm-before">
+                    Cada herramienta requería su propio aprendizaje: menús de Photoshop, fórmulas de Excel, sintaxis de Python, paneles de AutoCAD. Años de práctica especializada.
+                </div>
+                <div class="paradigm-after">
+                    La habilidad universal es comunicar bien lo que necesitas. Un buen prompt funciona en ChatGPT, en Claude, en Midjourney, en Copilot. Saber pedir = saber hacer.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #2</div>
+                <div class="paradigm-title">De "la interfaz gráfica" a "la interfaz conversacional"</div>
+                <div class="paradigm-before">
+                    Desde los 80s, la forma de usar tecnología era visual: ventanas, botones, menús, drag & drop. Hacer clic en lo que quieres.
+                </div>
+                <div class="paradigm-after">
+                    Ahora le escribes o le hablas a la tecnología: "Hazme una presentación sobre X", "Resume este PDF", "Programa una reunión". Es un cambio tan grande como pasar de la línea de comandos a Windows.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #3</div>
+                <div class="paradigm-title">De "buscar información" a "generar respuestas"</div>
+                <div class="paradigm-before">
+                    Google te daba una lista de enlaces. Tú tenías que leer, evaluar, comparar y sintetizar la información de múltiples fuentes.
+                </div>
+                <div class="paradigm-after">
+                    La IA sintetiza por ti y te entrega una respuesta directa. El pensamiento crítico ahora no es "¿cuál de estos 10 enlaces es bueno?" sino "¿esta respuesta de la IA es correcta?".
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #4</div>
+                <div class="paradigm-title">De "ejecutar instrucciones" a "definir objetivos"</div>
+                <div class="paradigm-before">
+                    Le decías a la computadora exactamente QUÉ HACER paso a paso: copiar celda A1, pegar en B2, aplicar formato, repetir 500 veces.
+                </div>
+                <div class="paradigm-after">
+                    Le describes el RESULTADO que quieres: "Organiza esta tabla por fecha, resalta los valores negativos en rojo y crea un gráfico de tendencia." La IA decide los pasos.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #5</div>
+                <div class="paradigm-title">De "especialista técnico" a "director de IA"</div>
+                <div class="paradigm-before">
+                    Necesitabas un programador para crear software, un diseñador para crear gráficos, un analista para interpretar datos, un traductor para otros idiomas.
+                </div>
+                <div class="paradigm-after">
+                    Una persona con buenas habilidades de comunicación y pensamiento crítico puede hacer todo eso dirigiendo a la IA. No reemplaza a los especialistas, pero democratiza el acceso.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #6</div>
+                <div class="paradigm-title">De "aprender para hacer" a "hacer para aprender"</div>
+                <div class="paradigm-before">
+                    Primero estudiabas la teoría (semanas/meses), luego practicabas, y finalmente podías crear algo útil. El camino era largo.
+                </div>
+                <div class="paradigm-after">
+                    Le pides a la IA que cree algo, ves cómo lo hizo, y aprendes en el proceso. El aprendizaje se invirtió: empiezas haciendo y entiendes después. La barrera de entrada desapareció.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #7</div>
+                <div class="paradigm-title">De "memorizar" a "saber verificar"</div>
+                <div class="paradigm-before">
+                    Memorizar fórmulas, sintaxis, comandos, atajos, procedimientos. La memoria era una ventaja competitiva enorme.
+                </div>
+                <div class="paradigm-after">
+                    La IA recuerda todo por ti. La nueva ventaja es saber si lo que la IA te dice es correcto. El pensamiento crítico reemplazó a la memorización como habilidad clave.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #8</div>
+                <div class="paradigm-title">De "una herramienta por tarea" a "una IA para todo"</div>
+                <div class="paradigm-before">
+                    Photoshop para imágenes, Word para texto, Excel para datos, PowerPoint para presentaciones, un IDE para código. Cada tarea = una herramienta distinta que aprender.
+                </div>
+                <div class="paradigm-after">
+                    Claude, ChatGPT o Gemini pueden ayudarte con texto, código, datos, imágenes, análisis, automatización — todo desde una misma ventana de chat.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #9</div>
+                <div class="paradigm-title">De "crear desde cero" a "iterar desde un borrador IA"</div>
+                <div class="paradigm-before">
+                    Empezar con una hoja en blanco: escribir el primer párrafo, la primera línea de código, el primer trazo de diseño. El "miedo a la página en blanco."
+                </div>
+                <div class="paradigm-after">
+                    La IA genera un primer borrador en segundos. Tu trabajo es refinar, mejorar, personalizar. El cuello de botella ya no es empezar — es tener criterio para mejorar lo generado.
+                </div>
+            </div>
+
+            <div class="paradigm-card reveal">
+                <div class="paradigm-label">Paradigma #10</div>
+                <div class="paradigm-title">De "el código es poder" a "el contexto es poder"</div>
+                <div class="paradigm-before">
+                    Quien sabía programar tenía una ventaja enorme. El código era la barrera entre "usuarios" y "creadores" de tecnología.
+                </div>
+                <div class="paradigm-after">
+                    Hoy quien tiene el mejor contexto — conocimiento del dominio, del usuario, del problema real — obtiene los mejores resultados de la IA. Un ingeniero que no programa pero conoce la norma sísmica puede hacer más con IA que un programador sin ese contexto.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FINAL SECTION ==================== -->
+<section class="final-section">
+    <p class="final-quote reveal">
+        La IA es un <span class="em">amplificador</span>:<br>
+        amplifica tu conocimiento si lo tienes,<br>
+        y amplifica tu confusión si no lo tienes.
+    </p>
+    <p class="final-sub reveal">La mejor inversión que puedes hacer hoy es entender la tecnología que ya te rodea.</p>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <p>Introducción a la Tecnología y Pensamiento Computacional — 2025</p>
+    <p style="margin-top: 0.5rem;">Creado como material educativo · <a href="#inicio">Volver al inicio ↑</a></p>
+</footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Timeline progress bar
+    const timelineFill = document.getElementById('timelineFill');
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = Math.min(scrollTop / docHeight, 1);
+        if (timelineFill) {
+            timelineFill.style.height = (scrollPercent * 100) + '%';
+        }
+    });
+
+    // Active nav link
+    const sections = document.querySelectorAll('.era-section, .impact-section, .comparison-section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 200;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // AI tabs
+    const tabs = document.querySelectorAll('.ai-tab');
+    const tabContents = document.querySelectorAll('.ai-tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-tab');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+                if (content.id === 'tab-' + target) {
+                    content.classList.add('active');
+                    // Re-trigger animations for newly visible cards
+                    content.querySelectorAll('.concept-card').forEach(card => {
+                        card.classList.remove('visible');
+                        void card.offsetWidth; // force reflow
+                        card.classList.add('reveal', 'visible');
+                    });
+                }
+            });
+        });
+    });
+
+    // Stat counter animation
+    const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+    const statObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-target'));
+                if (target === 0) {
+                    el.textContent = '∞';
+                    return;
+                }
+                let current = 0;
+                const step = Math.max(1, Math.floor(target / 40));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = current;
+                }, 30);
+                statObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(el => statObserver.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
